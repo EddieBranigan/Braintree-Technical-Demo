@@ -1,0 +1,120 @@
+h3 {
+  text-align: center;
+  padding: .2em;
+}
+
+.btn {
+  margin: .5em;
+}
+
+.centered, #buttonRow {
+  display: flex;
+  justify-content: center;
+}
+
+#paypal-button {
+  width: 40em;
+}
+
+.hosted-field {
+  height: 2em;
+  border: .1em solid #dddddd;
+  margin: 0.5em;
+  padding: 0.5em;
+}
+
+img {
+  margin: 50px;
+  border: solid black 1px;
+}
+
+#lpmContainer {
+  border: 1px solid black;
+  background-color: #F8F0E3;
+}
+/* Navbar: smaller text (brand excluded) and dropdown hover */
+.navbar .nav-link,
+.navbar .dropdown-item {
+  font-size: 0.85rem;
+}
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+/* General checkout demo */
+.ck-page { display: flex; min-height: calc(100vh - 56px); }
+.ck-main { flex: 0 0 57%; padding: 2rem 4rem 3rem 3rem; background: linear-gradient(#fff, #f6fbfd); }
+.ck-summary { flex: 1; padding: 3rem 4rem 3rem 4rem; border-left: 1px solid #e6e8ee; background: #fff; }
+.ck-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; }
+.ck-back { font-size: 2.5rem; line-height: 1; color: #1a1a4b; text-decoration: none; }
+.ck-logo { min-width: 56px; height: 56px; padding: 0 .9rem; letter-spacing: -.02em; background: #111; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 800; font-style: italic; }
+.ck-greeting { margin: 0; }
+.ck-title { font-size: 2rem; font-weight: 400; margin: .25rem 0 1.5rem; }
+#ck-gpay button { width: 100%; height: 100%; }
+.ck-methods { border: 2px solid #9a9aa5; border-radius: 1rem; overflow: hidden; }
+.ck-method { display: block; margin: 0; cursor: pointer; border-top: 1px solid #dcdde3; }
+.ck-method:first-child { border-top: 0; }
+.ck-method-row { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.5rem; }
+.ck-method-label { flex: 1; font-size: 1.25rem; font-weight: 600; }
+.ck-method:hover { background: #f4f6fa; }
+.ck-method input[type="radio"] { width: 1.4rem; height: 1.4rem; }
+.ck-icon { width: 64px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; gap: 3px; }
+.ck-icon img { width: 100%; height: 100%; object-fit: contain; display: block; margin: 0; border: 0; }
+.ck-icon-card img { width: calc(50% - 2px); height: auto; }
+.ck-panel { padding: 0 1.5rem 1.25rem 1.5rem; cursor: default; }
+.ck-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.ck-note { margin: 0; color: #555; }
+.ck-status { color: #b00020; margin-top: .75rem; min-height: 1.2em; }
+.ck-section { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .5rem; }
+.ck-person { font-size: 1.2rem; }
+.ck-pay { width: 100%; max-width: 750px; height: 55px; padding: 0; border: 0; border-radius: .75rem; background: #1a1a4b; color: #fff; font-weight: 600; font-size: 1.1rem; margin-top: 1rem; }
+.ck-pay:disabled { background: #c5cad6; cursor: not-allowed; }
+.ck-result { margin-top: 1.5rem; }
+.ck-summary h2 { font-size: 1.8rem; font-weight: 400; margin-bottom: 2.5rem; }
+.ck-item { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; margin-bottom: 1.25rem; font-size: 1.2rem; }
+.ck-item-name { max-width: 20em; }
+.ck-item-detail { grid-column: 1 / -1; color: #5b5b8a; font-size: 1.05rem; }
+.ck-footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #e6e8ee; }
+.ck-total { display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 600; }
+@media (max-width: 900px) { .ck-page { flex-direction: column; } .ck-main { padding: 1.5rem; } .ck-summary { padding: 1.5rem; border-left: 0; } }
+.ck-own-button { margin-top: 1rem; max-width: 750px; }
+#ck-gpay { height: 55px; }
+.ck-messaging { margin: 0 0 1.5rem; text-align: center; font-size: 1.1rem; }
+.ck-details { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1.25rem; margin: 0 0 1.5rem; padding: 1rem 1.5rem; border: 1px solid #e6e8ee; border-radius: 12px; font-size: 1rem; }
+.ck-details dt { font-weight: 600; color: #555; }
+.ck-details dd { margin: 0; }
+/* PayPal's SDK buttons can't render wider than 750px, so cap the whole payment column to match */
+.ck-main > * { max-width: 750px; }
+
+/* General basket demo */
+.bk-page { display: flex; min-height: calc(100vh - 56px); }
+.bk-main { flex: 1; padding: 2rem 3rem 3rem; background: #fafafa; }
+.bk-title { font-size: 1.8rem; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; margin: 1rem 0 2rem; }
+.bk-head { display: grid; grid-template-columns: 1fr 110px 110px; border-top: 4px solid #d9d9d9; border-bottom: 2px solid #d9d9d9; padding: .5rem 0; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: #555; }
+.bk-col-price, .bk-col-total { text-align: right; }
+.bk-item { display: grid; grid-template-columns: 90px 1fr 110px 110px; gap: 0 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid #ddd; font-size: .95rem; }
+.bk-thumb { width: 72px; height: 88px; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; background: #fff; border: 1px solid #e3e3e3; }
+.bk-name { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .35rem; }
+.bk-meta { font-size: .8rem; color: #444; line-height: 1.5; }
+.bk-actions { margin-top: .25rem; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; display: flex; gap: .75rem; }
+.bk-actions a { color: #111; cursor: pointer; }
+.bk-summary { flex: 0 0 380px; padding: 3rem 2.5rem; background: #ebebeb; }
+.bk-summary h2 { font-size: 1.2rem; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1rem; }
+.bk-block { border-top: 3px solid #111; padding: 1rem 0; }
+.bk-promo-label { display: block; font-size: .85rem; margin-bottom: .5rem; }
+.bk-promo { display: flex; }
+.bk-promo input { flex: 1; min-width: 0; border: 2px solid #111; padding: .4rem; background: #fff; }
+.bk-promo button { border: 0; background: #111; color: #fff; padding: 0 1rem; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.bk-row { display: flex; justify-content: space-between; padding: .2rem 0; letter-spacing: .05em; }
+.bk-subtotal { font-size: 1.1rem; text-transform: uppercase; margin-bottom: .5rem; }
+.bk-total { font-size: 1.1rem; text-transform: uppercase; }
+.bk-buttons { display: flex; flex-direction: column; gap: .75rem; margin-top: 1rem; }
+.bk-buttons > div { max-width: 750px; }
+#bk-gpay { height: 55px; }
+#bk-gpay button { width: 100%; height: 100%; }
+.bk-help { margin-top: 1.5rem; padding-top: 1rem; border-top: 3px solid #111; font-size: .85rem; letter-spacing: .04em; }
+@media (max-width: 900px) { .bk-page { flex-direction: column; } .bk-main { padding: 1.5rem; } .bk-summary { flex: none; } .bk-item, .bk-head { grid-template-columns: 72px 1fr 80px 80px; gap: 0 .75rem; } }
+.bk-express { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0 .25rem; font-size: .8rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #555; }
+.bk-express::before, .bk-express::after { content: ""; flex: 1; height: 1px; background: #b5b5b5; }

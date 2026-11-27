@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head'); %>
+  </head>
+  <body>
+    <%- include('../partials/navbar'); %>
+
+    <script src="https://js.braintreegateway.com/web/3.101.3/js/hosted-fields.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.101.3/js/client.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.101.3/js/data-collector.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.101.3/js/three-d-secure.min.js"></script>
+
+    <div class="container">
+      <h3>Hosted Fields Client UI</h3>
+      <div id="checkout-message"></div>
+      <form
+        class="centered"
+        action="javascript:void(0)"
+        method="post"
+        id="cardForm"
+      >
+        <table>
+          <tr>
+            <td colspan="2" style="width: 100%">
+              <label class="hosted-fields--label" for="hfCardNumber"
+                >Card Number</label
+              >
+              <div id="hfCardNumber" class="hosted-field"></div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <label class="hosted-fields--label" for="hfExpiry"
+                >Expiration Date</label
+              >
+              <div id="hfExpiry" class="hosted-field"></div>
+            </td>
+
+            <td>
+              <label class="hosted-fields--label" for="hfCvv">CVV</label>
+              <div id="hfCvv" class="hosted-field"></div>
+            </td>
+          </tr>
+
+          <tr>
+            <td colspan="2" style="width: 100%">
+              <div class="button-container">
+                <input
+                  type="submit"
+                  class="btn btn-primary"
+                  value="Buy"
+                  id="submit"
+                />
+              </div>
+            </td>
+          </tr>
+        </table>
+      </form>
+      <hr>
+
+    </div>
+    <div id="checkout-message"></div>
+    <script src="js/ks-core.js" defer></script>
+    <script src="js/hf-script.js" defer></script>
+  </body>
+</html>

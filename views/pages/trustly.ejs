@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head'); %>
+  </head>
+  <body>
+    <%- include('../partials/navbar'); %>
+    <script src="js/ks-core.js" defer></script>
+    <script src="js/trustly-script.js" defer></script>
+
+    <h3>Trustly</h3>
+
+    <div class="container" style="max-width: 30em;">
+      <p>Pay directly from your bank account with Trustly. Amount: £15.00 GBP</p>
+      <div class="mb-3">
+        <label class="form-label" for="trustlyFirstName">First name</label>
+        <input type="text" id="trustlyFirstName" class="form-control" value="Test" autocomplete="given-name">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="trustlyLastName">Last name</label>
+        <input type="text" id="trustlyLastName" class="form-control" value="Customer" autocomplete="family-name">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="trustlyPhone">Mobile number</label>
+        <input type="tel" id="trustlyPhone" class="form-control" value="+447700900000" autocomplete="tel">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="trustlyEmail">Email</label>
+        <input type="email" id="trustlyEmail" class="form-control" value="payer@example.com" autocomplete="email">
+      </div>
+      <div class="centered">
+        <button type="button" class="btn btn-outline-dark" id="trustly-button">
+          Pay with Trustly
+        </button>
+      </div>
+    </div>
+    <div id="checkout-message" class="centered"></div>
+  </body>
+</html>

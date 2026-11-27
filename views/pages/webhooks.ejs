@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <%- include('../partials/head'); %>
+</head>
+<body>
+  <%- include('../partials/navbar'); %>
+  <div class='container'>
+    <h3>Webhooks</h3>
+    <hr>
+    <p class='text-muted'>Live view of Braintree webhook notifications received by this app. Events are held in memory only and are cleared whenever the server restarts or spins down.</p>
+    <div class='d-flex gap-2 mb-3 align-items-center'>
+      <select id='sample-kind' class='form-select w-auto'>
+        <option value='Check'>check</option>
+        <option value='TransactionSettled'>transaction_settled</option>
+        <option value='TransactionSettlementDeclined'>transaction_settlement_declined</option>
+        <option value='SubscriptionChargedSuccessfully'>subscription_charged_successfully</option>
+        <option value='SubscriptionWentPastDue'>subscription_went_past_due</option>
+        <option value='DisputeOpened'>dispute_opened</option>
+        <option value='DisputeWon'>dispute_won</option>
+        <option value='DisputeLost'>dispute_lost</option>
+      </select>
+      <button class='btn btn-primary' id='send-sample'>Send sample webhook</button>
+      <button class='btn btn-outline-secondary' id='clear'>Clear</button>
+      <span class='ms-auto text-muted small' id='status'></span>
+    </div>
+    <table class='table table-sm align-middle'>
+      <thead><tr><th>#</th><th>Received</th><th>Kind</th><th>Details</th></tr></thead>
+      <tbody id='events'></tbody>
+    </table>
+  </div>
+  <script>
+    const tbody = document.getElementById('events');
+    const statusEl = document.getElementById('status');
+    const openIds = new Set();
+    let last = '';
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function render(events) {
+      const sig = JSON.stringify(events);
+      if (sig === last) return;
+      last = sig;
+      if (!events.length) {
+        tbody.innerHTML = `<tr><td colspan='4' class='text-muted'>No webhooks received yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = events.map(e => {
+        const badge = e.sample ? 'secondary' : 'success';
+        const tag = e.sample ? ' (sample)' : '';
+        const payload = esc(JSON.stringify({ kind: e.kind, timestamp: e.timestamp, subject: e.subject }, null, 2));
+        const isOpen = openIds.has(e.id) ? 'open' : '';
+        return `<tr>
+          <td>${e.id}</td>
+          <td>${esc(new Date(e.receivedAt).toLocaleTimeString())}</td>
+          <td><span class='badge text-bg-${badge}'>${esc(e.kind)}</span>${tag}</td>
+          <td><details data-id='${e.id}' ${isOpen}><summary>View payload</summary><pre class='small mb-0'>${payload}</pre></details></td>
+        </tr>`;
+      }).join('');
+    }
+
+    tbody.addEventListener('toggle', ev => {
+      const id = Number(ev.target.dataset.id);
+      if (ev.target.open) openIds.add(id); else openIds.delete(id);
+    }, true);
+
+    async function load() {
+      try {
+        const res = await fetch('/webhooks/events');
+        render(await res.json());
+        statusEl.textContent = 'Auto-refreshing every 3s';
+      } catch (err) {
+        statusEl.textContent = 'Server unreachable (it may be waking up)';
+      }
+    }
+
+    document.getElementById('send-sample').addEventListener('click', async () => {
+      await fetch('/webhooks/sample', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: document.getElementById('sample-kind').value })
+      });
+      load();
+    });
+
+    document.getElementById('clear').addEventListener('click', async () => {
+      await fetch('/webhooks/clear', { method: 'POST' });
+      last = '';
+      load();
+    });
+
+    setInterval(load, 3000);
+    load();
+  </script>
+</body>
+</html>

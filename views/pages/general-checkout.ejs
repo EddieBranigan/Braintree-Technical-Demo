@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head'); %>
+  </head>
+  <body>
+    <%- include('../partials/navbar'); %>
+
+    <script src="https://pay.google.com/gp/p/js/pay.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/client.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/hosted-fields.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/three-d-secure.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/data-collector.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/google-payment.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/apple-pay.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/paypal-checkout.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/local-payment.min.js"></script>
+
+    <div class="ck-page">
+      <main class="ck-main">
+        <div class="ck-header">
+          <a class="ck-back" href="/" aria-label="Back">&#8249;</a>
+          <div class="ck-logo" aria-hidden="true">EdCo</div>
+        </div>
+
+        <p class="ck-greeting">Hi Joe Bloggs,</p>
+        <h1 class="ck-title">Pay EdCo <strong id="ck-total-heading"></strong></h1>
+
+        <dl class="ck-details">
+          <dt>Customer</dt>
+          <dd id="ck-customer"></dd>
+          <dt>Shipping</dt>
+          <dd id="ck-shipping-option"></dd>
+          <dt>Address</dt>
+          <dd id="ck-shipping-address"></dd>
+        </dl>
+
+        <div class="ck-methods" id="ck-methods">
+          <label class="ck-method">
+            <div class="ck-method-row">
+              <span class="ck-icon ck-icon-card"><img src="img/payment-logos/visa.svg" alt="Visa" /><img src="img/payment-logos/mastercard.svg" alt="Mastercard" /></span>
+              <span class="ck-method-label">Credit/Debit card</span>
+              <input type="radio" name="ck-method" value="card" />
+            </div>
+            <div class="ck-panel" data-panel="card" hidden>
+              <label class="hosted-fields--label" for="ckCardNumber">Card Number</label>
+              <div id="ckCardNumber" class="hosted-field"></div>
+              <div class="ck-split">
+                <div>
+                  <label class="hosted-fields--label" for="ckExpiry">Expiration Date</label>
+                  <div id="ckExpiry" class="hosted-field"></div>
+                </div>
+                <div>
+                  <label class="hosted-fields--label" for="ckCvv">CVV</label>
+                  <div id="ckCvv" class="hosted-field"></div>
+                </div>
+              </div>
+            </div>
+          </label>
+
+          <label class="ck-method">
+            <div class="ck-method-row">
+              <span class="ck-icon"><img src="img/payment-logos/paypal.svg" alt="PayPal" /></span>
+              <span class="ck-method-label">PayPal</span>
+              <input type="radio" name="ck-method" value="paypal" />
+            </div>
+          </label>
+
+          <label class="ck-method">
+            <div class="ck-method-row">
+              <span class="ck-icon"><img src="img/payment-logos/paypal.svg" alt="PayPal Pay Later" /></span>
+              <span class="ck-method-label">PayPal Pay Later</span>
+              <input type="radio" name="ck-method" value="paylater" />
+            </div>
+          </label>
+
+          <label class="ck-method">
+            <div class="ck-method-row">
+              <span class="ck-icon"><img src="img/payment-logos/google-pay.svg" alt="Google Pay" /></span>
+              <span class="ck-method-label">Google Pay</span>
+              <input type="radio" name="ck-method" value="gpay" />
+            </div>
+          </label>
+
+          <label class="ck-method">
+            <div class="ck-method-row">
+              <span class="ck-icon"><img src="img/payment-logos/apple-pay.svg" alt="Apple Pay" /></span>
+              <span class="ck-method-label">Apple Pay</span>
+              <input type="radio" name="ck-method" value="applepay" />
+            </div>
+          </label>
+
+          <label class="ck-method">
+            <div class="ck-method-row">
+              <span class="ck-icon"><img src="img/payment-logos/bancontact.svg" alt="Bancontact" /></span>
+              <span class="ck-method-label">Bancontact</span>
+              <input type="radio" name="ck-method" value="bancontact" />
+            </div>
+            <div class="ck-panel" data-panel="bancontact" hidden>
+              <p class="ck-note">You will be taken to Bancontact to approve the payment (EUR merchant account, fixed &euro;15.00 test amount).</p>
+            </div>
+          </label>
+
+          <label class="ck-method">
+            <div class="ck-method-row">
+              <span class="ck-icon"><img src="img/payment-logos/trustly.svg" alt="Trustly" /></span>
+              <span class="ck-method-label">Trustly</span>
+              <input type="radio" name="ck-method" value="trustly" />
+            </div>
+            <div class="ck-panel" data-panel="trustly" hidden>
+              <p class="ck-note">You will be redirected to your bank via Trustly to approve the payment.</p>
+            </div>
+          </label>
+        </div>
+
+        <div id="ck-status" class="ck-status"></div>
+        <div id="ck-paypal" class="ck-own-button" hidden></div>
+        <div id="ck-paylater" class="ck-own-button" hidden></div>
+        <div id="ck-gpay" class="ck-own-button" hidden></div>
+        <div id="ck-applepay" class="ck-own-button" hidden></div>
+
+        <button type="button" id="ck-pay" class="ck-pay" disabled>Pay</button>
+
+        <div id="checkout-message" class="ck-result"></div>
+      </main>
+
+      <aside class="ck-summary">
+        <h2>Summary</h2>
+        <div id="ck-items"></div>
+        <div class="ck-footer">
+          <div id="ck-messaging" class="ck-messaging"></div>
+          <div class="ck-total">
+            <span>Total order amount</span>
+            <span id="ck-total"></span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="js/ks-core.js"></script>
+    <script src="js/hf-script.js"></script>
+    <script src="js/gpay-script.js"></script>
+    <script src="js/applepay-script.js"></script>
+    <script src="js/paypal-script.js"></script>
+    <script src="js/paylater-script.js"></script>
+    <script src="js/lpm-script.js"></script>
+    <script src="js/trustly-script.js"></script>
+    <script src="js/general-checkout.js"></script>
+  </body>
+</html>

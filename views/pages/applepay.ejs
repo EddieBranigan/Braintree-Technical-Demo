@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head'); %>
+  </head>
+  <body>
+    <%- include('../partials/navbar'); %>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/client.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/apple-pay.min.js"></script>
+    <script src="js/ks-core.js" defer></script>
+    <script src="js/applepay-script.js" defer></script>
+
+    <h3>Apple Pay</h3>
+
+    <div class="centered">
+      <div id="apple-pay-button" style="width: 300px"></div>
+    </div>
+    <p id="applepay-compat" class="text-center text-muted"></p>
+    <div id="checkout-message"></div>
+  </body>
+</html>

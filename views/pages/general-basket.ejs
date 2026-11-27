@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head'); %>
+  </head>
+  <body>
+    <%- include('../partials/navbar'); %>
+
+    <script src="https://pay.google.com/gp/p/js/pay.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/client.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/data-collector.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/google-payment.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/apple-pay.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.102.0/js/paypal-checkout.min.js"></script>
+
+    <div class="bk-page">
+      <main class="bk-main">
+        <div class="ck-header">
+          <a class="ck-back" href="/" aria-label="Back">&#8249;</a>
+          <div class="ck-logo" aria-hidden="true">EdCo</div>
+        </div>
+
+        <h1 class="bk-title">My shopping basket</h1>
+
+        <div class="bk-head">
+          <span>Product</span>
+          <span class="bk-col-price">Price</span>
+          <span class="bk-col-total">Total</span>
+        </div>
+        <div id="bk-items"></div>
+      </main>
+
+      <aside class="bk-summary">
+        <h2>Summary</h2>
+
+        <div class="bk-block">
+          <label for="bk-promo" class="bk-promo-label">Do you have a promo code?</label>
+          <div class="bk-promo">
+            <input id="bk-promo" type="text" />
+            <button type="button">Apply</button>
+          </div>
+        </div>
+
+        <div class="bk-block">
+          <div class="bk-row bk-subtotal"><span>Subtotal</span><span id="bk-subtotal"></span></div>
+          <div class="bk-row"><span>Shipping</span><span>TBD</span></div>
+          <div class="bk-row"><span>VAT</span><span>TBD</span></div>
+        </div>
+
+        <div class="bk-block">
+          <div class="bk-row bk-total"><span>Estimated total</span><span id="bk-total"></span></div>
+        </div>
+
+        <div id="ck-messaging" class="ck-messaging"></div>
+
+        <p class="bk-express">Express checkout</p>
+
+        <div class="bk-buttons">
+          <div id="bk-paypal"></div>
+          <div id="bk-gpay"></div>
+          <div id="bk-applepay"></div>
+        </div>
+        <div id="bk-status" class="ck-status"></div>
+        <div id="checkout-message" class="ck-result"></div>
+
+        <p class="bk-help">Need help? Call us on 1800 EDE 4567</p>
+      </aside>
+    </div>
+
+    <script src="js/ks-core.js"></script>
+    <script src="js/gpay-script.js"></script>
+    <script src="js/applepay-script.js"></script>
+    <script src="js/paypal-script.js"></script>
+    <script src="js/paylater-script.js"></script>
+    <script src="js/general-basket.js"></script>
+  </body>
+</html>

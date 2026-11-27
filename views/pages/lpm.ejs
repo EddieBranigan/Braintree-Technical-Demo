@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../partials/head'); %>
+  </head>
+  <body>
+    <%- include('../partials/navbar'); %>
+    <script src="https://www.paypal.com/sdk/js?client-id=AdfVFSdmuKl4rXqVvffEdAutFh2QTI8zY8IsGau7HrYmyOvjsr5FeIqeVETr0ADAMWnktg3vSrt45jMX"></script>
+    <script src="https://js.braintreegateway.com/web/3.91.0/js/data-collector.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.91.0/js/local-payment.min.js"></script>
+    <script src="https://js.braintreegateway.com/web/3.91.0/js/client.min.js"></script>
+    <script src="js/ks-core.js" defer></script>
+    <script src="js/lpm-script.js" defer></script>
+
+    <h3>Local payment methods</h3>
+
+    <div id="lpmContainer" class="centered">
+        <button type="button" class="btn btn-outline-primary" id="bancontact-button">
+          Pay with Bancontact
+        </button>
+        <button type="button" class="btn btn-outline-danger" id="ideal-button">
+          Pay with iDeal
+        </button>
+        <button type="button" class="btn btn-outline-dark" id="blik-button">
+          Pay with Blik
+        </button>
+        <button type="button" class="btn btn-outline-warning" id="klarna-button">
+          Pay with Klarna Pay Now
+        </button>
+      </div>
+    </div>
+    </div>
+    <div id="checkout-message"></div>
+  </body>
+</html>
