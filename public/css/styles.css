@@ -28,10 +28,6 @@ img {
   border: solid black 1px;
 }
 
-#lpmContainer {
-  border: 1px solid black;
-  background-color: #F8F0E3;
-}
 /* Navbar: smaller text (brand excluded) and dropdown hover */
 .navbar .nav-link,
 .navbar .dropdown-item {
@@ -119,7 +115,13 @@ img {
 .bk-express { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0 .25rem; font-size: .8rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #555; }
 .bk-express::before, .bk-express::after { content: ""; flex: 1; height: 1px; background: #b5b5b5; }
 
-/* Local payment method buttons: logo + label */
-#lpmContainer { flex-wrap: wrap; gap: .75rem; padding: 1rem; }
+/* Trustly page: logo + label button */
 .lpm-logo { height: 24px; width: auto; display: block; }
-#lpmContainer .btn, #trustly-button { display: inline-flex; align-items: center; gap: .6rem; }
+#trustly-button { display: inline-flex; align-items: center; gap: .6rem; }
+
+/* Local payment methods page: logos only, no bar or borders */
+#lpmContainer { flex-wrap: wrap; gap: 2.5rem; padding: 2rem 1rem; }
+#lpmContainer .lpm-logo { height: 96px; }
+.lpm-btn { padding: 0; border: 0; background: none; line-height: 0; border-radius: .5rem; cursor: pointer; transition: transform .15s ease; }
+.lpm-btn:hover { transform: scale(1.06); }
+.lpm-btn:focus-visible { outline: 2px solid #0d6efd; outline-offset: 6px; }
