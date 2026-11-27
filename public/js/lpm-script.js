@@ -12,9 +12,20 @@ KS.localPayment = (function () {
     givenName: "Test",
     surname: "Customer",
     email: "payer@example.com",
-    onResult: (result) =>
-      alert(`Send nonce from payload to server for capture and/or await webhook for capture.
-      ${JSON.stringify(result.nonce)}`)
+    onResult: (result) => {
+      if (result.success) {
+        const order = result.order || {};
+        const params = new URLSearchParams({
+          method: order.method || "",
+          amount: order.amount || "",
+          currency: order.currency || "",
+          ref: "KS-" + Date.now().toString(36).toUpperCase()
+        });
+        window.location.href = "/order-received?" + params.toString();
+      } else {
+        KS.core.renderResult(result);
+      }
+    }
   };
 
   // Resolves to { pay() }. pay() must be called from a click handler (it opens the buyer popup).
@@ -42,9 +53,9 @@ KS.localPayment = (function () {
               email: opts.email,
               fallback: {
                 buttonText: "Fallback Button",
-                url: "https://localhost:3000/complete",
+                url: window.location.origin + "/order-received",
                 cancelButtonText: "Fallback Cancel Button",
-                cancelUrl: "https://localhost:3000/cancel"
+                cancelUrl: window.location.origin + "/cancel"
               },
               address: {
                 countryCode: opts.paymentTypeCountryCode // no countryCode passed for the address will cause the LPM to fail.
@@ -54,7 +65,12 @@ KS.localPayment = (function () {
             .then((payload) => {
               /* If the buyer is redirected back using the fallback url, submit the payload nonce for settlement.
                  If they approve but never reach your site, use webhooks for an event notification */
-              opts.onResult({ success: true, nonce: payload.nonce, payload });
+              opts.onResult({
+                success: true,
+                nonce: payload.nonce,
+                payload,
+                order: { method: opts.paymentType, amount: opts.amount, currency: opts.currencyCode }
+              });
             })
             .catch((error) => {
               console.error("Error starting payment:", error);

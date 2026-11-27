@@ -76,12 +76,13 @@ router.post("/", (req, res, next) => {
 router.post("/lpm-trustly", async (req, res) => {
   try {
     const { givenName, familyName, phoneNumber, email, amount } = req.body;
+    const baseUrl = process.env.BASE_URL || req.protocol + "://" + req.get("host");
     const paymentContext = {
       amount: { value: amount, currencyCode: "GBP" },
       type: "TRUSTLY",
       countryCode: "GB",
-      returnUrl: "http://localhost:3000/payment-received",
-      cancelUrl: "http://localhost:3000/cancel",
+      returnUrl: baseUrl + "/payment-received",
+      cancelUrl: baseUrl + "/cancel",
       payerInfo: { givenName, surname: familyName, phoneNumber, email },
     };
     // The presentment currency comes from the merchant account, so it must be a GBP account

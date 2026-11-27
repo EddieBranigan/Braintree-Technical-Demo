@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <%- include('../partials/head'); %>
+</head>
+<body>
+  <%- include('../partials/navbar'); %>
+  <div class='container' style='max-width: 640px;'>
+    <h3>Thank you, we have received your order</h3>
+    <hr>
+    <p>Your payment has been authorised and your order is now being processed. Local payment methods can take a short time to confirm, and we will email you as soon as it has settled.</p>
+    <table class='table'>
+      <tbody>
+        <tr><th scope='row'>Order reference</th><td id='order-ref'></td></tr>
+        <tr><th scope='row'>Payment method</th><td id='order-method'></td></tr>
+        <tr><th scope='row'>Amount</th><td id='order-amount'></td></tr>
+      </tbody>
+    </table>
+    <a class='btn btn-primary' href='/'>Back to the demo</a>
+    <a class='btn btn-outline-secondary' href='/webhooks'>View webhooks</a>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const names = { bancontact: 'Bancontact', ideal: 'iDEAL', blik: 'BLIK', klarna_pay_now: 'Klarna Pay Now', trustly: 'Trustly' };
+    const method = params.get('method');
+    const amount = params.get('amount');
+    const currency = params.get('currency');
+
+    document.getElementById('order-ref').textContent = params.get('ref') || ('KS-' + Date.now().toString(36).toUpperCase());
+    document.getElementById('order-method').textContent = names[method] || method || 'Local payment method';
+
+    let amountText = 'See your payment confirmation';
+    if (amount && currency) {
+      try {
+        amountText = new Intl.NumberFormat('en-GB', { style: 'currency', currency: currency }).format(Number(amount));
+      } catch (err) {
+        amountText = amount + ' ' + currency;
+      }
+    }
+    document.getElementById('order-amount').textContent = amountText;
+  </script>
+</body>
+</html>

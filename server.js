@@ -1,10 +1,13 @@
 const express = require('express');
 var path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 const app = express();
 const checkout = require('./routes/checkout');
 const webhooks = require('./routes/webhooks');
 const { json, urlencoded } = require('body-parser');
 app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+app.set('trust proxy', 1);
 app.use(json());
 app.use(urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
@@ -16,6 +19,7 @@ app.get('/editFI', (req, res) => { res.render('pages/editFI') })
 app.get('/hosted-fields', (req, res) => { res.render('pages/hosted-fields') })
 app.get('/complete', (req, res) => { res.render('pages/complete') })
 app.get('/payment-received', (req, res) => { res.render('pages/payment-received') })
+app.get('/order-received', (req, res) => { res.render('pages/order-received') })
 app.get('/cancel', (req, res) => { res.render('pages/cancel') })
 app.get('/paylater', (req, res) => { res.render('pages/paylater') })
 app.get('/gpay', (req, res) => { res.render('pages/gpay') })

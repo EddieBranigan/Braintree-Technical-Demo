@@ -115,9 +115,7 @@
         KS.localPayment.mount({
           givenName: payer.givenName,
           surname: payer.familyName,
-          email: payer.email,
-          onResult: (result) =>
-            showResult(result.success ? { success: true, message: "Bancontact payment authorised", nonce: result.nonce } : result)
+          email: payer.email
         })
     },
     trustly: {
