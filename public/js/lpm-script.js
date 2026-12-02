@@ -137,18 +137,32 @@ if (document.getElementById("bancontact-button")) {
 if (document.getElementById('lpm-capture-button')) {
   const button = document.getElementById('lpm-capture-button');
   const note = document.getElementById('lpm-capture-note');
-  const captured = new Set();
+  // Payments already sent for capture are remembered in this browser, so a page reload cannot capture the same payment twice.
+  const STORE = 'ks-lpm-processed';
+  const processed = new Set();
+  try {
+    JSON.parse(localStorage.getItem(STORE) || '[]').forEach((id) => processed.add(id));
+  } catch (e) {}
+  const remember = (paymentId) => {
+    processed.add(paymentId);
+    try {
+      localStorage.setItem(STORE, JSON.stringify(Array.from(processed)));
+    } catch (e) {}
+  };
   let ready = null;
   let busy = false;
 
   KS.webhookLatest.mount('#webhook-latest', {
     onUpdate: (events) => {
-      ready = events.find((e) => e.kind === 'local_payment_completed' && e.localPayment && e.localPayment.paymentMethodNonce && !captured.has(e.id)) || null;
+      const latestCompleted = events.find((e) => e.kind === 'local_payment_completed' && e.localPayment && e.localPayment.paymentMethodNonce) || null;
+      ready = latestCompleted && !processed.has(latestCompleted.localPayment.paymentId) ? latestCompleted : null;
       button.disabled = busy || !ready;
       if (!busy) {
         note.textContent = ready
           ? 'Ready to capture payment ' + ready.localPayment.paymentId + ' using the nonce from this webhook.'
-          : 'Waiting for a local_payment_completed webhook.';
+          : latestCompleted
+            ? 'Payment ' + latestCompleted.localPayment.paymentId + ' has already been processed. Make a new Bancontact payment to capture again.'
+            : 'Waiting for a local_payment_completed webhook.';
       }
     }
   });
@@ -169,13 +183,13 @@ if (document.getElementById('lpm-capture-button')) {
     KS.core
       .postSale({ paymentMethodNonce: lp.paymentMethodNonce, amount, merchantAccountId: defaults.merchantAccountId })
       .then((result) => {
-        if (result && result.success) captured.add(event.id);
+        if (result && result.transaction) remember(lp.paymentId);
         KS.core.renderResult(result);
       })
       .catch((err) => KS.core.renderResult({ success: false, message: err.message }))
       .finally(() => {
         busy = false;
-        note.textContent = 'Waiting for a local_payment_completed webhook.';
+        note.textContent = 'Payment processed. Make a new Bancontact payment to capture again.';
       });
   });
 }
