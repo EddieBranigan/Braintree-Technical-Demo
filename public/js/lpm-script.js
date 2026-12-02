@@ -92,9 +92,37 @@ KS.localPayment = (function () {
 })();
 
 // Standalone page (/lpm): only the Bancontact button is wired up.
+// On the /lpm page the order confirmation opens in a new tab, so this page stays open for the Capture button.
+function openOrderInNewTab(result) {
+  if (!result.success) return KS.core.renderResult(result);
+  const order = result.order || {};
+  const params = new URLSearchParams({
+    method: order.method || '',
+    amount: order.amount || '',
+    currency: order.currency || '',
+    ref: 'KS-' + Date.now().toString(36).toUpperCase()
+  });
+  const url = '/order-received?' + params.toString();
+  KS.sidebar.step(
+    'Order confirmation opens in a new tab',
+    'The customer’s approved payment opens the order confirmation in a new tab, so this checkout page stays open.'
+  );
+  const tab = window.open(url, '_blank');
+  if (!tab) {
+    // The browser blocked the pop-up (it was not opened straight from a click), so offer a link instead.
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Payment approved. Open your order confirmation in a new tab.';
+    const box = document.getElementById('checkout-message');
+    if (box) box.replaceChildren(link);
+  }
+}
+
 if (document.getElementById("bancontact-button")) {
   KS.localPayment
-    .mount()
+    .mount({ onResult: openOrderInNewTab })
     .then((instance) => {
       document
         .getElementById("bancontact-button")
