@@ -27,6 +27,7 @@ KS.applePay = (function () {
 
     return KS.core
       .fetchToken()
+      .then(KS.sidebar.tap('Client token used to load Apple Pay', 'The client token creates the Braintree client and the applePay component, which builds the Apple Pay payment request and handles merchant validation.'))
       .then((authorization) => braintree.client.create({ authorization }))
       .then((client) => braintree.applePay.create({ client }))
       .then((applePay) => {
@@ -39,6 +40,7 @@ KS.applePay = (function () {
 
         button.addEventListener("click", (event) => {
           event.preventDefault();
+          KS.sidebar.step('Customer clicks Apple Pay', 'The merchant builds a payment request (country, currency, total and required billing fields) and starts an ApplePaySession, which opens the Apple Pay sheet.');
 
           const paymentRequest = applePay.createPaymentRequest({
             countryCode: opts.countryCode,
@@ -50,6 +52,7 @@ KS.applePay = (function () {
           const session = new ApplePaySession(3, paymentRequest);
 
           session.onvalidatemerchant = (e) => {
+            KS.sidebar.step('Merchant validation', 'Safari gives the page a validation URL. applePay.performValidation() asks Apple, through Braintree, for a merchant session so Apple knows the request comes from a verified merchant.');
             applePay
               .performValidation({ validationURL: e.validationURL, displayName: opts.label })
               .then((merchantSession) => session.completeMerchantValidation(merchantSession))
@@ -61,12 +64,15 @@ KS.applePay = (function () {
           };
 
           session.onpaymentauthorized = (e) => {
+            KS.sidebar.step('Customer authorises with Face ID or Touch ID', 'The customer approved on their device. Apple returns an encrypted payment token to the page.');
             applePay
               .tokenize({ token: e.payment.token })
+              .then(KS.sidebar.tap('Payment token converted to a nonce', 'applePay.tokenize() exchanges Apple’s token for a Braintree payment method nonce, which goes straight to the merchant’s server. Apple Pay is already authenticated on the device.'))
               .then((payload) =>
                 KS.core.postSale({ paymentMethodNonce: payload.nonce, amount: opts.amount })
               )
               .then((result) => {
+                KS.sidebar.step('Merchant tells the Apple Pay sheet the outcome', 'completePayment() closes the Apple Pay sheet with a success or failure status, based on the server’s response.');
                 session.completePayment(
                   result && result.success === false ? ApplePaySession.STATUS_FAILURE : ApplePaySession.STATUS_SUCCESS
                 );
@@ -83,6 +89,7 @@ KS.applePay = (function () {
         });
 
         const container = document.querySelector(opts.container);
+        KS.sidebar.step('Payment UI shown', 'The Apple Pay button is only shown because this browser and device support Apple Pay and have a card in Wallet.');
         container.replaceChildren(button);
       });
   }

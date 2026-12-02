@@ -15,6 +15,7 @@ KS.googlePay = (function () {
 
     return KS.core
       .fetchToken()
+      .then(KS.sidebar.tap('Client token used to load Google Pay', 'The client token creates the Braintree client and the googlePayment component, which prepares Google Pay requests with Braintree as the payment gateway.'))
       .then((clientToken) =>
         braintree.client.create({ authorization: clientToken })
       )
@@ -33,6 +34,7 @@ KS.googlePay = (function () {
         const button = paymentsClient.createButton(
           Object.assign({}, opts.buttonOptions, {
             onClick: () => {
+              KS.sidebar.step('Customer clicks Google Pay', 'createPaymentDataRequest() builds the request (amount, currency and the Braintree gateway details) and loadPaymentData() opens the Google Pay sheet.');
               const paymentDataRequest = googlePayment.createPaymentDataRequest(
                 {
                   transactionInfo: {
@@ -45,7 +47,9 @@ KS.googlePay = (function () {
 
               paymentsClient
                 .loadPaymentData(paymentDataRequest)
+                .then(KS.sidebar.tap('Customer approves in Google Pay', 'The customer chose a card in the Google Pay sheet and approved. Google returns encrypted payment data to the page.'))
                 .then((paymentData) => googlePayment.parseResponse(paymentData))
+                .then(KS.sidebar.tap('Payment data converted to a nonce', 'googlePayment.parseResponse() gives Google’s payment data to Braintree and returns a payment method nonce. In this flow the nonce goes straight to the merchant’s server, with no separate 3D Secure step.'))
                 .then((result) =>
                   KS.core.postSale({
                     paymentMethodNonce: result.nonce,
@@ -61,6 +65,7 @@ KS.googlePay = (function () {
           })
         );
 
+        KS.sidebar.step('Payment UI shown', 'The Google Pay button is rendered by Google’s PaymentsClient (TEST environment in this demo).');
         document.querySelector(opts.container).appendChild(button);
       });
   }

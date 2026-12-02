@@ -37,11 +37,12 @@ router.get("/nonce/:nonce", (req, res) => {
 })
 
 router.post("/", (req, res, next) => {
-  const { paymentMethodNonce, deviceData, amount, vault } = req.body;
+  const { paymentMethodNonce, deviceData, amount, vault, merchantAccountId } = req.body;
   
   gateway.transaction
     .sale({
       amount: amount,
+      ...(merchantAccountId ? { merchantAccountId } : {}),
       deviceData: deviceData,
       paymentMethodNonce: paymentMethodNonce,
       customFields: {

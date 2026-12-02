@@ -3,13 +3,15 @@
   <head>
     <%- include('../partials/head'); %>
   </head>
-  <body>
+  <body data-sidebar='start'>
     <%- include('../partials/navbar'); %>
     <script src="https://www.paypal.com/sdk/js?client-id=AdfVFSdmuKl4rXqVvffEdAutFh2QTI8zY8IsGau7HrYmyOvjsr5FeIqeVETr0ADAMWnktg3vSrt45jMX"></script>
     <script src="https://js.braintreegateway.com/web/3.91.0/js/data-collector.min.js"></script>
     <script src="https://js.braintreegateway.com/web/3.91.0/js/local-payment.min.js"></script>
     <script src="https://js.braintreegateway.com/web/3.91.0/js/client.min.js"></script>
+    <script src='js/ks-sidebar.js' defer></script>
     <script src="js/ks-core.js" defer></script>
+    <script src='js/webhook-latest.js' defer></script>
     <script src="js/lpm-script.js" defer></script>
 
     <h3>Local payment methods</h3>
@@ -29,5 +31,13 @@
         </button>
       </div>
     <div id="checkout-message"></div>
+    <section class='container my-4' style='max-width: 720px;'>
+      <h5>Latest webhook</h5>
+      <div id='webhook-latest'></div>
+      <div class='mt-3'>
+        <button type='button' class='btn btn-primary' id='lpm-capture-button' disabled>Capture transaction</button>
+        <span class='text-muted small' id='lpm-capture-note'>Waiting for a local_payment_completed webhook.</span>
+      </div>
+    </section>
   </body>
 </html>

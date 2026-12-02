@@ -16,6 +16,20 @@ const MAX_EVENTS = 100;
 const events = [];
 let counter = 0;
 
+// Pulls the useful fields out of the four local payment webhook kinds (completed, funded, expired, reversed).
+function summarizeLocalPayment(n) {
+  const lp = n.localPaymentCompleted || n.localPaymentFunded || n.localPaymentExpired || n.localPaymentReversed;
+  if (!lp) return undefined;
+  const tx = lp.transaction;
+  return {
+    paymentId: lp.paymentId,
+    paymentContextId: lp.paymentContextId,
+    payerId: lp.payerId,
+    paymentMethodNonce: lp.paymentMethodNonce,
+    transaction: tx ? { id: tx.id, status: tx.status, amount: tx.amount, orderId: tx.orderId } : undefined,
+  };
+}
+
 function addEvent(n, sample) {
   events.unshift({
     id: ++counter,
@@ -24,6 +38,7 @@ function addEvent(n, sample) {
     kind: n.kind,
     timestamp: n.timestamp,
     subject: n.subject,
+    localPayment: summarizeLocalPayment(n),
   });
   if (events.length > MAX_EVENTS) events.length = MAX_EVENTS;
 }

@@ -79,6 +79,7 @@ KS.payLater = (function () {
             fundingSource: paypal.FUNDING.PAYLATER,
 
             createOrder: () => {
+              KS.sidebar.step('Customer clicks the Pay Later button', 'PayPal calls createOrder. The merchant uses paypalCheckout.createPayment() to create the PayPal order (amount, currency, line items, shipping options). PayPal then opens its checkout window where the customer logs in and picks a Pay Later offer.');
               //https://braintree.github.io/braintree-web/current/PayPalCheckout.html#createPayment
               const payment = {
                 flow: "checkout",
@@ -99,6 +100,7 @@ KS.payLater = (function () {
             onApprove: (data) =>
               paypalCheckout
                 .tokenizePayment(data)
+                .then(KS.sidebar.tap('Customer approved in PayPal', 'The customer approved the payment and tokenizePayment() exchanged that approval for a payment method nonce. PayPal authenticates the customer itself, so there is no 3D Secure step: the nonce goes straight to the merchant’s server.'))
                 .then((payload) =>
                   KS.core.postSale({
                     paymentMethodNonce: payload.nonce,
@@ -108,14 +110,18 @@ KS.payLater = (function () {
                 )
                 .then(opts.onResult),
 
-            onCancel: () => alert("Buyer cancelled payment."),
+            onCancel: () => {
+              KS.sidebar.step('Customer cancelled', 'The customer closed or cancelled the PayPal window. No nonce was created and no transaction was made.', 'error');
+              alert('Buyer cancelled payment.');
+            },
 
             onError: (err) =>
               console.log(
                 `Error loading PayPal Checkout Button and the err is ${err}`
               )
           })
-          .render(opts.container);
+          .render(opts.container)
+          .then(KS.sidebar.tap('Payment UI shown', 'The PayPal SDK renders the Pay Later button and message. PayPal only shows Pay Later when the buyer country, currency and amount are eligible.'));
       });
   }
 

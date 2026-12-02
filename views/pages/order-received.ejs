@@ -3,7 +3,7 @@
 <head>
   <%- include('../partials/head'); %>
 </head>
-<body>
+<body data-sidebar='continue'>
   <%- include('../partials/navbar'); %>
   <div class='container' style='max-width: 640px;'>
     <h3>Thank you, we have received your order</h3>
@@ -39,5 +39,6 @@
     }
     document.getElementById('order-amount').textContent = amountText;
   </script>
+<script src='js/ks-sidebar.js' defer></script>
 </body>
 </html>

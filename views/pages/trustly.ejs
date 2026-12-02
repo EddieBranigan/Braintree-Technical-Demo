@@ -3,9 +3,11 @@
   <head>
     <%- include('../partials/head'); %>
   </head>
-  <body>
+  <body data-sidebar='start'>
     <%- include('../partials/navbar'); %>
+    <script src='js/ks-sidebar.js' defer></script>
     <script src="js/ks-core.js" defer></script>
+    <script src='js/webhook-latest.js' defer></script>
     <script src="js/trustly-script.js" defer></script>
 
     <h3>Trustly</h3>
@@ -35,5 +37,10 @@
       </div>
     </div>
     <div id="checkout-message" class="centered"></div>
+    <section class='container my-4' style='max-width: 720px;'>
+      <h5>Latest webhook</h5>
+      <div id='webhook-latest'></div>
+      <p class='text-muted small mt-2'>Braintree sends webhooks to this app’s /webhooks URL. See the <a href='/webhooks'>Webhooks</a> page for the full list.</p>
+    </section>
   </body>
 </html>

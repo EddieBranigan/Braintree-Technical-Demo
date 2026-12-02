@@ -34,7 +34,7 @@ KS.hostedFields = (function () {
   function mount(options) {
     const opts = Object.assign({}, defaults, options);
 
-    return KS.core.fetchToken().then((clientToken) =>
+    return KS.core.fetchToken().then(KS.sidebar.tap('Client token used to load the SDK components', 'The client token authorises this page to talk to Braintree. It is passed to the Hosted Fields and 3D Secure components, which load the card inputs and the 3DS handler.')).then((clientToken) =>
       Promise.all([
         braintree.hostedFields.create({
           authorization: clientToken,
@@ -57,8 +57,10 @@ KS.hostedFields = (function () {
         })
       ]).then(([hostedFields, threeDS]) => ({
         pay() {
+          KS.sidebar.step('Customer submits their card details', 'Clicking Buy calls hostedFields.tokenize(). The card details go straight from the iframes to Braintree, which returns a single-use payment method nonce.');
           return hostedFields
             .tokenize()
+            .then(KS.sidebar.tap('Nonce created, sent for 3D Secure', 'The nonce stands in for the card. Before taking payment it is sent, with the card BIN, amount and billing details, to threeDSecure.verifyCard() so the issuer can authenticate the customer. A challenge may appear.'))
             .then((payload) =>
               threeDS.verifyCard({
                 onLookupComplete: (data, next) => next(),
@@ -71,6 +73,7 @@ KS.hostedFields = (function () {
               })
             )
             .then((payload) => {
+              KS.sidebar.step(payload.liabilityShifted ? '3D Secure passed' : '3D Secure did not shift liability', payload.liabilityShifted ? 'Authentication succeeded and liability shifted to the issuer. verifyCard() returned a new, 3DS-verified nonce, which is now sent to the merchant’s server.' : 'Liability did not shift, so the merchant stops here and does not send the nonce to the server.', payload.liabilityShifted ? 'success' : 'error');
               if (!payload.liabilityShifted) {
                 console.log("cancelling transaction, liability did not shift");
                 return opts.onResult({
@@ -89,11 +92,13 @@ KS.hostedFields = (function () {
                 .then(opts.onResult);
             })
             .catch((err) => {
+              KS.sidebar.step('Something went wrong', err.message, 'error');
               console.error("Hosted Fields payment error:", err);
               opts.onResult({ success: false, message: err.message });
             });
         }
       }))
+      .then(KS.sidebar.tap('Payment UI shown', 'The card number, expiry and CVV inputs are iframes served by Braintree, so raw card data never touches the merchant’s page or server. Test card details are pre-filled. Press Buy to continue.'))
     );
   }
 

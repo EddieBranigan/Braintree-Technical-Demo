@@ -1,4 +1,5 @@
 var submitButton = document.getElementById("submit-button");
+KS.sidebar.step('Step-by-step walkthroughs', 'For a step-by-step walkthrough of individual payment methods, select them from the Pay from Checkout section in the navbar.');
 
 const amount = "500.00";
 let lineItems = [

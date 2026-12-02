@@ -82,6 +82,7 @@ KS.paypalVault = (function () {
             },
 
             createOrder: () => {
+              KS.sidebar.step('Customer clicks the PayPal button', 'createOrder runs: the merchant calls createPayment() with flow vault and requestBillingAgreement: true, so approving also saves the PayPal account to the customer’s vault. PayPal opens its checkout window where the customer can switch funding instrument or shipping option.');
               //https://braintree.github.io/braintree-web/current/PayPalCheckout.html#createPayment
               const payment = {
                 flow: "vault",
@@ -103,6 +104,7 @@ KS.paypalVault = (function () {
             onApprove: (data) =>
               paypalCheckout
                 .tokenizePayment(data)
+                .then(KS.sidebar.tap('Customer approved in PayPal', 'The customer approved (including any change of funding instrument) and tokenizePayment() returned a payment method nonce. There is no 3D Secure step for PayPal, so the nonce goes straight to the merchant’s server.'))
                 .then((payload) =>
                   KS.core.postSale({
                     paymentMethodNonce: payload.nonce,
@@ -117,7 +119,8 @@ KS.paypalVault = (function () {
 
             onError: (err) => console.error("PayPal error", err)
           })
-          .render(opts.container);
+          .render(opts.container)
+          .then(KS.sidebar.tap('Payment UI shown', 'The PayPal button is rendered. The client token was generated for an existing customer ID and the component uses autoSetDataUserIdToken, so PayPal recognises this returning customer and can show their vaulted PayPal account and funding instruments, which they can edit at checkout.'));
       });
   }
 
